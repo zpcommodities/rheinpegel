@@ -514,6 +514,7 @@ def _alarmbox(k: Konfig) -> str:
 <p>{tx("Kostenlos: Wir schicken Ihnen eine Mail, sobald ein Pegel Ihrer Wahl unter Ihre Schwelle fällt – gemessen oder schon laut Vorhersage.",
        "Free of charge: we send you an e-mail as soon as a gauge of your choice falls below your threshold – measured or already in the forecast.")}</p>
 <p>{knopf}</p>
+{f'<p>{tx("Oder einfach eine Mail an", "Or simply send an e-mail to")} <b class="adresse">{_e(adresse)}</b> {tx("mit Pegel und Schwelle, z. B. „Kaub unter 100 cm“.", "with gauge and threshold, e.g. “Kaub below 100 cm”.")}</p>' if "@" in adresse else ""}
 <p class="klein">{tx("Der Knopf öffnet eine vorbereitete Mail – Pegel und Schwelle einfach anpassen. " if "@" in adresse else "", "The button opens a prepared e-mail – just adjust gauge and threshold. " if "@" in adresse else "")}{tx("Ihre Adresse nutzen wir nur für diesen Alarm; abmelden jederzeit per Antwort auf eine Alarm-Mail. Ohne Gewähr.",
                      "We use your address only for this alert; unsubscribe at any time by replying to an alert e-mail. No liability.")}</p>
 </section>"""
@@ -805,6 +806,7 @@ input[type=number] {{ font:inherit; width:4.6em; padding:2px 4px; border:1px sol
 .alarm h2 {{ font-size:15px; margin:0 0 6px; }} .alarm p {{ margin:6px 0; }}
 .knopf {{ display:inline-block; background:var(--akzent); color:var(--karte); text-decoration:none; font-weight:600;
         padding:8px 16px; border-radius:18px; }}
+.alarm .adresse {{ user-select:all; word-break:break-all; }}
 .knopf:focus-visible {{ outline:2px solid var(--akzent); outline-offset:2px; }}
 .np {{ background:var(--karte); border-radius:8px; padding:12px 14px; margin-top:16px; border:1px dashed var(--linie); }}
 .np h2 {{ font-size:15px; margin:0 0 6px; }} .np p {{ margin:4px 0; }}
