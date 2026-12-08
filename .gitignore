@@ -1,0 +1,45 @@
+# =====================================================================
+#  GitHub: Hochgeladen wird NUR, was hier ausdrücklich mit ! freigegeben ist.
+#  Alles andere bleibt auf diesem Rechner – u. a. Excel, daten/, abos.csv,
+#  empfaenger.csv, .env, Berichte, Wochenbericht, NR-Historie, WASDE.
+#  Neue Datei hochladen? Erst Moritz fragen, dann hier eine !-Zeile ergänzen.
+# =====================================================================
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/pegel/
+/pegel/*
+!/pegel/demo.py
+!/pegel/konfig.py
+!/pegel/meldung.py
+!/pegel/pegeldaten.py
+!/pegel/bfg.py
+!/pegel/vergleich.py
+!/pegel/kennzahlen.py
+!/pegel/kennzahlen.json
+!/pegel/config.toml
+
+# Zusätzliche Sicherung (gilt auch, falls oben jemand zu viel freigibt):
+# Vertrauliche Daten: Excel-Datei und alle daraus erzeugten Rohdaten
+daten/
+*.xlsx
+
+# Zugangsdaten
+.env
+
+# Erzeugte Meldungen, gespeicherter Ampelstand und Python-Zwischendateien
+**/ausgabe/
+**/protokoll/
+**/web/
+**/zustand.json
+
+# Sicherungskopien (enthalten u. a. abos.csv mit Kundenadressen)
+sicherung/
+
+# Pegel-Abos und Empfänger: Mailadressen – personenbezogen, bleiben nur auf diesem Rechner
+pegel/abos.csv
+pegel/abo_zustand*.json
+pegel/empfaenger.csv
+__pycache__/
+*.pyc

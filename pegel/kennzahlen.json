@@ -1,0 +1,61 @@
+{
+ "hinweis": "Nur verdichtete Werte (Median, Anzahl, Spanne, Dauer) – erzeugt mit kennzahlen.py",
+ "vergleich": {
+  "80|20": {
+   "schwelle": 80.0,
+   "faelle": 7,
+   "ueber": 5,
+   "median": 13.0,
+   "minimum": -12.0,
+   "maximum": 48.5,
+   "seit": 2016
+  },
+  "100|20": {
+   "schwelle": 100.0,
+   "faelle": 11,
+   "ueber": 8,
+   "median": 26.0,
+   "minimum": -35.5,
+   "maximum": 63.0,
+   "seit": 2016
+  },
+  "140|20": {
+   "schwelle": 140.0,
+   "faelle": 7,
+   "ueber": 2,
+   "median": -6.0,
+   "minimum": -60.0,
+   "maximum": 59.5,
+   "seit": 2019
+  }
+ },
+ "phasendauer": {
+  "80": {
+   "anzahl": 21,
+   "seit": 2003,
+   "median": 15,
+   "von": 8.0,
+   "bis": 26.0,
+   "laengste": 132,
+   "laengste_jahr": 2026
+  },
+  "100": {
+   "anzahl": 35,
+   "seit": 2003,
+   "median": 15,
+   "von": 8.0,
+   "bis": 29.0,
+   "laengste": 134,
+   "laengste_jahr": 2026
+  },
+  "140": {
+   "anzahl": 85,
+   "seit": 2003,
+   "median": 14,
+   "von": 9.0,
+   "bis": 26.0,
+   "laengste": 164,
+   "laengste_jahr": 2026
+  }
+ }
+}

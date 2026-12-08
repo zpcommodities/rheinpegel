@@ -1,0 +1,49 @@
+# Rheinpegel-Lage: baut die Seite alle 30 Minuten neu und stellt sie auf GitHub Pages.
+# Es wird nichts verschickt. Daten: nur PEGELONLINE (öffentlich) + pegel/kennzahlen.json (verdichtet).
+# Sofort aktualisieren: auf GitHub unter „Actions“ → „Seite aktualisieren“ → „Run workflow“.
+name: Seite aktualisieren
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # alle 30 Min., bewusst nicht zur vollen Stunde (da ist GitHub oft überlastet)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write   # nur für „Wachhalten“ unten
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  seite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.veroeffentlichen.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Seite bauen
+        working-directory: pegel
+        run: python demo.py --live
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pegel/web
+      - id: veroeffentlichen
+        uses: actions/deploy-pages@v4
+      # GitHub schaltet zeitgesteuerte Abläufe ab, wenn sich 60 Tage nichts am Projekt ändert.
+      # Deshalb schaltet sich der Ablauf hier jedes Mal selbst wieder ein.
+      - name: Wachhalten
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/seite.yml/enable"

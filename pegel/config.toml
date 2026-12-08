@@ -1,0 +1,272 @@
+# =====================================================================
+#  Rheinpegel-Alarm – Einstellungen
+# =====================================================================
+#  Diese Datei können Sie mit jedem Texteditor (z. B. Notepad) ändern.
+#  Regeln:
+#   - Zeilen mit # am Anfang sind Kommentare und werden ignoriert.
+#   - Text steht in "Anführungszeichen", Zahlen ohne.
+#   - Nach dem Ändern prüfen mit:  python pegelalarm.py --pruefen
+# =====================================================================
+
+[allgemein]
+# Uhrzeit der täglichen Lagemeldung (24-Stunden-Format, nach der Windows-Uhr,
+# also deutsche Zeit inkl. Sommer-/Winterzeit)
+uhrzeit = "07:00"
+
+# Wie viele Stunden zurück für den Trend (z. B. "fällt 12 cm pro Tag")
+trend_stunden = 24
+
+# Schutz vor Dauer-Warnungen: Pendelt ein Pegel knapp um eine Schwelle,
+# gilt die Schwelle erst wieder als überschritten, wenn er so viele cm
+# darüber liegt. Erst danach kann beim nächsten Fallen neu gewarnt werden.
+warn_hysterese_cm = 10
+
+# Name, der in der Meldung und als Absender erscheint
+absender_name = "Z&P Commodities – Rheinpegel-Alarm"
+
+# Datei mit den Empfängern (liegt im selben Ordner)
+empfaenger_datei = "empfaenger.csv"
+
+
+[mail]
+# Postausgangsserver Ihres Mailanbieters (SMTP).
+# Benutzername und Passwort stehen NICHT hier, sondern in der Datei .env
+smtp_server = "HIER-EINTRAGEN"   # z. B. smtp.web.de, smtp.office365.com
+smtp_port = 587                  # meist 587 (STARTTLS)
+
+
+# =====================================================================
+#  PEGEL UND SCHWELLEN
+# =====================================================================
+#  Ampel je Pegel:
+#    grün = Wasserstand über "gelb_unter"
+#    gelb = Wasserstand unter "gelb_unter"
+#    rot  = Wasserstand unter "rot_unter"
+#  Warnmail: sobald ein Pegel eine Schwelle NEU unterschreitet
+#  (gemessen oder laut Vorhersage).
+#
+#  Kaub: nach Rückmeldung Binnenschifffahrt (11/2026) – unter 140 cm steigen
+#  die Frachten sofort, unter 100 cm wird es kritisch.
+#
+#  STARTWERTE, BITTE PRÜFEN – alle anderen Pegel sind von mir abgeleitet:
+#  amtlicher „gleichwertiger Wasserstand“ (GlW) + 75 cm für gelb, + 25 cm für rot.
+#  Den GlW nennt PEGELONLINE in der Liste der Kennwerte. Er beschreibt einen niedrigen
+#  Wasserstand, der im Mittel nur an ca. 20 eisfreien Tagen im Jahr unterschritten wird.
+#
+#  "abschnitt" gliedert die Meldung in Blöcke (Reihenfolge wie hier, flussabwärts).
+#  "id" ist die Kennung bei PEGELONLINE – bitte nicht ändern.
+#  Maxau und Mannheim: PEGELONLINE liefert dort nur Messwerte, KEINE Vorhersage.
+#
+#  "faustregel_cm" (freiwillig): Abladetiefe ≈ Pegel + diesen Wert (negativ = abziehen).
+#  Werte von der Binnenschifffahrt (11/2026, „die meisten machen es so“), wie bei
+#  rhineplanner.com. Jeder Schiffer rechnet etwas anders – hier frei anpassbar.
+#  Unter dem Kiel bleibt bei diesen Werten noch etwas Platz (wie viel, ist offen).
+#  Fehlt der Eintrag, zeigt die Meldung für diesen Pegel keine Abladetiefe.
+#  Das ist eine Faustregel, keine amtliche Fahrrinnentiefe.
+#
+#  "bfg_datei" (freiwillig, nur Demo-Seite): 14-Tage-Vorhersage der BfG für die Tage nach
+#  der WSV-Vorhersage (Tendenz, Tagesmittel). Gibt es nur für Kaub, Koblenz, Köln,
+#  Düsseldorf, Duisburg-Ruhrort, Emmerich. Lizenz ungeklärt – siehe DATENQUELLEN.md.
+# =====================================================================
+
+[[pegel]]
+name = "Maxau"
+abschnitt = "Ober-/Mittelrhein"
+id = "b6c6d5c8-e2d5-4469-8dd8-fa972ef7eaea"
+gelb_unter = 445
+rot_unter = 395
+faustregel_cm = -190
+# GlW = 372 cm
+
+[[pegel]]
+name = "Mannheim"
+abschnitt = "Ober-/Mittelrhein"
+id = "57090802-c51a-4d09-8340-b4453cd0e1f5"
+gelb_unter = 230
+rot_unter = 180
+faustregel_cm = 50
+# GlW = 155 cm
+
+[[pegel]]
+name = "Kaub"
+abschnitt = "Ober-/Mittelrhein"
+id = "1d26e504-7f9e-480a-b52c-5932be6549ab"
+gelb_unter = 140
+rot_unter = 100
+faustregel_cm = 100
+bfg_datei = "Kaub_Quantile_25700100.csv"
+# GlW = 77 cm
+
+[[pegel]]
+name = "Koblenz"
+abschnitt = "Ober-/Mittelrhein"
+id = "4c7d796a-39f2-4f26-97a9-3aad01713e29"
+gelb_unter = 150
+rot_unter = 100
+faustregel_cm = 120
+bfg_datei = "Koblenz_Quantile_25900700.csv"
+# GlW = 77 cm
+
+[[pegel]]
+name = "Köln"
+abschnitt = "Niederrhein"
+id = "a6ee8177-107b-47dd-bcfd-30960ccc6e9c"
+gelb_unter = 215
+rot_unter = 165
+faustregel_cm = 80
+bfg_datei = "Koeln_Quantile_2730010.csv"
+# GlW = 139 cm
+
+[[pegel]]
+name = "Düsseldorf"
+abschnitt = "Niederrhein"
+id = "8f7e5f92-1153-4f93-acba-ca48670c8ca9"
+gelb_unter = 165
+rot_unter = 115
+faustregel_cm = 130
+bfg_datei = "Duesseldorf_Quantile_2750010.csv"
+# GlW = 91 cm
+
+[[pegel]]
+name = "Duisburg-Ruhrort"
+abschnitt = "Niederrhein"
+id = "c0f51e35-d0e8-4318-afaf-c5fcbc29f4c1"
+gelb_unter = 300
+rot_unter = 250
+# faustregel_cm = ?   (noch offen – vom Binnenschiffer nicht genannt, 27.11.2026)
+bfg_datei = "Duisburg-Ruhrort_Quantile_2770010.csv"
+# GlW = 227 cm
+
+[[pegel]]
+name = "Emmerich"
+abschnitt = "Niederrhein"
+id = "9598e4cb-0849-401e-bba0-689234b27644"
+gelb_unter = 150
+rot_unter = 100
+faustregel_cm = 100
+bfg_datei = "Emmerich_Quantile_2790020.csv"
+# GlW = 74 cm
+
+
+# =====================================================================
+#  ABLADUNG (Pegel Kaub → mögliche Beladung)
+# =====================================================================
+#  !!! PLATZHALTER – KEINE ECHTEN WERTE !!!
+#  Solange platzhalter = true ist, schreibt die Meldung
+#  „Abladung: Platzhalter, noch keine Tabelle hinterlegt“
+#  statt einer Prozentzahl.
+#
+#  Wenn Ihre Tabelle da ist: Werte eintragen, platzhalter = false setzen.
+#  Format: je Zeile [Pegel Kaub in cm, mögliche Beladung in %]
+#  Zwischenwerte werden geradlinig interpoliert.
+# =====================================================================
+
+[abladung]
+platzhalter = true
+bezugspegel = "Kaub"
+tabelle = [
+  [ 60,  0],   # PLATZHALTER
+  [100,  0],   # PLATZHALTER
+  [150,  0],   # PLATZHALTER
+  [200,  0],   # PLATZHALTER
+]
+
+
+# =====================================================================
+#  LADUNG JE SCHIFFSTYP (aus der Abladetiefe des Abladungs-Pegels, Kaub)
+# =====================================================================
+#  Faustwerte der Binnenschifffahrt (27.11.2026, „aus dem Kopf“):
+#    bei "bezug_cm" Abladetiefe lädt das Schiff "bezug_t" Tonnen,
+#    je 10 cm (1 dm) mehr oder weniger Tiefe "t_pro_dm" Tonnen mehr oder weniger,
+#    höchstens "voll_t" Tonnen.
+#  Die Meldung nennt dann z. B. „135-m-Schiff ca. 2.950 t“.
+#  Weitere Schiffstypen: einfach einen Block [[schiff]] dazuschreiben.
+#  Abschalten: alle [[schiff]]-Blöcke mit # auskommentieren.
+#  Gilt nur, wenn der Abladungs-Pegel einen faustregel_cm-Wert hat.
+# =====================================================================
+
+[[schiff]]
+name = "135-m-Schiff (4.000 t)"
+bezug_cm = 300
+bezug_t = 3000
+t_pro_dm = 142.5      # genannt: 140–145 t je dm
+voll_t = 4000
+
+[[schiff]]
+name = "110-m-Schiff (3.000 t)"
+bezug_cm = 280
+bezug_t = 2200
+t_pro_dm = 117.5      # genannt: 115–120 t je dm
+voll_t = 3000
+
+
+# =====================================================================
+#  VORHERSAGE-CHECK
+# =====================================================================
+#  Jede abgerufene Vorhersage wird im Ordner "archiv" gespeichert.
+#  Daraus zeigt die Meldung:
+#   - Korrekturen gegenüber der Vorhersage vom Vortag (erst ab dieser Größe)
+#   - die bisherige Treffsicherheit für den Abladungs-Pegel (Kaub),
+#     sobald genug Vorhersagen gesammelt sind
+# =====================================================================
+
+[vorhersagecheck]
+korrektur_ab_cm = 10
+mindest_tage = 10
+
+
+# =====================================================================
+#  EINORDNUNG "IN VERGLEICHBAREN PHASEN …" (aus Modul 3)
+# =====================================================================
+#  Liegt der Abladungs-Pegel (Kaub) jetzt oder laut Vorhersage unter einer
+#  dieser Schwellen, ergänzt die Meldung einen Satz, wie sich der NR-Folgemonat
+#  in früheren Phasen verhalten hat. Grundlage: Bericht Modul 3.
+#  Liegt Kaub JETZT unter GELB/ROT oder einer dieser Schwellen, kommt dazu:
+#  "seit X Tagen unter …" und wie lange solche Phasen seit 2000 dauerten.
+#  Neu berechnen: im Ordner pegel_preise  python pegelpreise.py --phasen --auswertung
+#  Abschalten: aktiv = false
+# =====================================================================
+
+[vergleich]
+aktiv = true
+datei = "../daten/pegel_preise_ereignisse.csv"
+phasen_datei = "../daten/kaub_phasen.csv"
+phasen_daten_ab = 2000   # ab diesem Jahr reichen die Kaub-Daten (Download PEGELONLINE)
+schwellen_cm = [100, 80]
+handelstage = 20
+
+
+# =====================================================================
+#  PEGEL-ALARM FÜR ABONNENTEN (eigene Schwelle je Kunde)
+# =====================================================================
+#  Wer sich über die Website meldet, kommt als Zeile in abos.csv.
+#  Geprüft wird mit der stündlichen Warnprüfung. Einzeln testen:
+#      python pegelalarm.py --abos
+#  versand = false  → NICHTS wird verschickt, Mails landen in ausgabe/abo-mails/
+#  versand = true   → erst nach Moritz' Freigabe und mit Zugangsdaten in .env
+#  tendenz = true   → auch die BfG-Tendenz (Tage 5–7) löst eine Vorwarnung aus –
+#                     erst einschalten, wenn die BfG die Nutzung erlaubt hat.
+#  anmelde_adresse  → an diese Adresse geht die Anmelde-Mail vom Knopf auf der Website
+#  absender_adresse → von dieser Adresse kommen die Alarm-Mails (leer = Mail-Benutzer aus .env)
+# =====================================================================
+
+[abos]
+datei = "abos.csv"
+versand = false
+tendenz = false
+seiten_link = "https://claude.ai/artifact/42cTuUtUMZCi2pxyzsEnAU"
+anmelde_adresse = "mk@zpcom.de"   # später ggf. pegel@zpcom.de (Weiterleitung)
+absender_adresse = ""
+
+
+# =====================================================================
+#  TEXTBAUSTEINE FÜR DIE MELDUNG
+# =====================================================================
+#  Was die Meldung je Ampelfarbe zu Fracht und Kahnraum schreibt.
+#  Gilt für den schlechtesten Pegel auf der Strecke.
+# =====================================================================
+
+[hinweise]
+gruen = "Keine Einschränkungen zu erwarten."
+gelb  = "Abladung eingeschränkt – Frachten dürften anziehen, Kahnraum frühzeitig anfragen."
+rot   = "Starkes Niedrigwasser – deutlich höhere Frachten wahrscheinlich (Marktberichte: +40–60 %), Kahnraum sofort sichern."
