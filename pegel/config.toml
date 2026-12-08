@@ -254,7 +254,7 @@ handelstage = 20
 datei = "abos.csv"
 versand = false
 tendenz = false
-seiten_link = "https://claude.ai/artifact/42cTuUtUMZCi2pxyzsEnAU"
+seiten_link = "https://zpcommodities.github.io/rheinpegel/"   # später https://pegel.zpcom.de
 anmelde_adresse = "mk@zpcom.de"   # später ggf. pegel@zpcom.de (Weiterleitung)
 absender_adresse = ""
 
