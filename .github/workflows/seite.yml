@@ -38,7 +38,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pegel/web
+      # Veröffentlichen scheitert selten an einer kurzen Störung bei GitHub („No artifacts named
+      # github-pages“, 08.12.2026) – dann nach einer Minute ein zweiter Versuch.
       - id: veroeffentlichen
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Kurz warten
+        if: steps.veroeffentlichen.outcome == 'failure'
+        run: sleep 60
+      - name: Zweiter Versuch
+        if: steps.veroeffentlichen.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # GitHub schaltet zeitgesteuerte Abläufe ab, wenn sich 60 Tage nichts am Projekt ändert.
       # Deshalb schaltet sich der Ablauf hier jedes Mal selbst wieder ein.
