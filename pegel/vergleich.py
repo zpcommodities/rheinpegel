@@ -8,7 +8,7 @@ Nur eigenständige Phasen zählen (keine Folgephasen). Nach außen gehen nur ver
 Fehlt die Datei, gibt es einfach keinen Satz.
 
 Statt der CSV-Dateien geht auch kennzahlen.json (nur verdichtete Werte, für die Live-Seite;
-erzeugt mit  python kennzahlen.py).
+erzeugt mit  python seitenkennzahlen.py).
 """
 
 import csv

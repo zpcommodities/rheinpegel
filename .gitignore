@@ -16,7 +16,7 @@
 !/pegel/pegeldaten.py
 !/pegel/bfg.py
 !/pegel/vergleich.py
-!/pegel/kennzahlen.py
+!/pegel/seitenkennzahlen.py
 !/pegel/kennzahlen.json
 !/pegel/config.toml
 

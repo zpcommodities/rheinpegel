@@ -8,7 +8,7 @@ Deshalb bekommt sie nur diese kleine Datei mit genau den Werten, die die Seite o
 Freigegeben von Moritz am 08.12.2026. Die Datei ist auf GitHub öffentlich einsehbar.
 
 Neu erzeugen (z. B. nach einer neuen Modul-3-Auswertung), im Ordner pegel:
-    python kennzahlen.py
+    python seitenkennzahlen.py
 """
 
 import csv
@@ -38,7 +38,7 @@ def main() -> int:
         if not datei.exists():
             print(f"FEHLER: {datei} fehlt – kennzahlen.json bleibt unverändert.")
             return 1
-    daten = {"hinweis": "Nur verdichtete Werte (Median, Anzahl, Spanne, Dauer) – erzeugt mit kennzahlen.py",
+    daten = {"hinweis": "Nur verdichtete Werte (Median, Anzahl, Spanne, Dauer) – erzeugt mit seitenkennzahlen.py",
              "vergleich": {}, "phasendauer": {}}
     for s in k.vergleich_schwellen:   # nur die Schwellen, die die Seite auch zeigt
         v = lade_vergleich(k.vergleich_datei, s, k.vergleich_handelstage)

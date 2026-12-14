@@ -1,15 +1,6 @@
 {
- "hinweis": "Nur verdichtete Werte (Median, Anzahl, Spanne, Dauer) – erzeugt mit kennzahlen.py",
+ "hinweis": "Nur verdichtete Werte (Median, Anzahl, Spanne, Dauer) – erzeugt mit seitenkennzahlen.py",
  "vergleich": {
-  "80|20": {
-   "schwelle": 80.0,
-   "faelle": 7,
-   "ueber": 5,
-   "median": 13.0,
-   "minimum": -12.0,
-   "maximum": 48.5,
-   "seit": 2016
-  },
   "100|20": {
    "schwelle": 100.0,
    "faelle": 11,
@@ -19,14 +10,14 @@
    "maximum": 63.0,
    "seit": 2016
   },
-  "140|20": {
-   "schwelle": 140.0,
+  "80|20": {
+   "schwelle": 80.0,
    "faelle": 7,
-   "ueber": 2,
-   "median": -6.0,
-   "minimum": -60.0,
-   "maximum": 59.5,
-   "seit": 2019
+   "ueber": 5,
+   "median": 13.0,
+   "minimum": -12.0,
+   "maximum": 48.5,
+   "seit": 2016
   }
  },
  "phasendauer": {
